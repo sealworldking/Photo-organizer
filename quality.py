@@ -17,7 +17,7 @@ def is_blurry(image, threshold=100.0):
     
 def brightness(image):
     gray = _to_gray(image)
-    return float(gray,mean())
+    return float(gray.mean())
 
 def is_dark(image, threshold=50):
-    return brighness(image) < threshold
+    return brightness(image) < threshold
