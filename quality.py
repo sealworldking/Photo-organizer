@@ -12,7 +12,7 @@ def blur_score(image):
     gray = _to_gray(image)
     return float(cv2.Laplacian(gray, cv2.CV_64F).var())
 
-def is_blurry(image, threshold=100.0):
+def is_blurry(image, threshold=20.0):
     return blur_score(image) < threshold
     
 def brightness(image):
