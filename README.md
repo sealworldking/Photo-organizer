@@ -120,7 +120,12 @@ Python 3.12에서 테스트했습니다.
 
 1. Python 3.12를 설치합니다. (설치할 때 "Add Python to PATH" 체크)
 2. 저장소를 내려받습니다.
-   git clone https://github.com/sealworldking/Photo-organizer.git cd Photo-organizer
+```
+   git clone https://github.com/sealworldking/Photo-organizer.git
+   cd Photo-organizer
+```
 3. 필요한 패키지를 설치합니다.
+```
    pip install -r requirements.txt
-4. 처음 실행할 때 AI 모델(openai/clip-vit-base-patch32)이 자동으로 다운로드됩니다. 인터넷 연결이 필요합니다. 
+```
+4. 처음 실행할 때 AI 모델(openai/clip-vit-base-patch32)이 자동으로 다운로드됩니다. 인터넷 연결이 필요합니다.
