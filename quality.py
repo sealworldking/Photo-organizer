@@ -16,7 +16,8 @@ def is_blurry(image, threshold=100.0):
     return blur_score(image) < threshold
     
 def brightness(image):
-    raise NotImplementedError
+    gray = _to_gray(image)
+    return float(gray,mean())
 
 def is_dark(image, threshold=50):
-    raise NotImplementedError
+    return brighness(image) < threshold
