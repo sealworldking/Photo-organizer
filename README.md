@@ -102,3 +102,30 @@
 | IMG_016.jpg | document/IMG_001.jpg | 가장자리 3% 잘라냄 | [John P. Devney Receipt](https://www.flickr.com/photos/115892967@N03/51363038002) | Ashtabula Archive | PDM |
 | IMG_036.jpg | food/IMG_015.jpg | 살짝 회전, 이동 (연속 촬영처럼) | [Food Recipe](https://stocksnap.io/photo/food-recipe-G8QICMKLUV) | Dana Tentis | CC0 1.0 |
 | IMG_042.jpg | animal/IMG_004.jpg | 살짝 회전, 이동 (연속 촬영처럼) | [Resting Dog, Albion Street, Rotherhithe, London](https://www.flickr.com/photos/126409951@N04/32388930117) | barry.marsh1944 | PDM |
+
+
+## 사용한 패키지와 버전
+
+Python 3.12에서 테스트했습니다.
+
+| 패키지 | 버전 | 용도 |
+|---|---|---|
+| numpy | 2.5.5 | 이미지 배열 처리 |
+| opencv-python | 5.1.0.95 | 이미지 읽기, 흐림·밝기 검사, 중복 검출 |
+| pillow | 13.0.0 | AI 분류용 이미지 입력 |
+| torch | 2.15.0 | AI 모델 실행 |
+| transformers | 5.26.0 | CLIP 모델로 사진 분류 |
+
+## 설치 방법
+
+1. Python 3.12를 설치합니다. (설치할 때 "Add Python to PATH" 체크)
+2. 저장소를 내려받습니다.
+```
+   git clone https://github.com/sealworldking/Photo-organizer.git
+   cd Photo-organizer
+```
+3. 필요한 패키지를 설치합니다.
+```
+   pip install -r requirements.txt
+```
+4. 처음 실행할 때 AI 모델(openai/clip-vit-base-patch32)이 자동으로 다운로드됩니다. 인터넷 연결이 필요합니다.

@@ -1,5 +1,5 @@
-transformers
-torch
-opencv-python
-pillow
-numpy
+numpy==2.5.5
+opencv-python==5.1.0.95
+pillow==13.0.0
+torch==2.15.0
+transformers==5.26.0
