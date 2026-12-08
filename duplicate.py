@@ -15,7 +15,7 @@ def hamming(h1, h2):
     """두 해시에서 다른 비트 개수 (XOR 연산 후 1의 개수 세기)"""
     return bin(h1 ^ h2).count('1')
 
-def find_duplicates(paths, max_distance=5):
+def find_duplicates(paths, max_distance=19):
     """비슷한 사진끼리 묶은 리스트 반환"""
     hashes = {}
     
