@@ -203,81 +203,81 @@ Photo-organizer/
 
 | 파일 | 사진 | 작가와 라이선스 |
 |---|---|---|
-| IMG_015.jpg | [Food Recipe](https://stocksnap.io/photo/food-recipe-G8QICMKLUV) | Dana Tentis (CC0&nbsp;1.0) |
-| IMG_024.jpg | [Steak Asparagus](https://stocksnap.io/photo/steak-asparagus-JMJZKYXUWD) | Snapwire (CC0&nbsp;1.0) |
-| IMG_033.jpg | [Cake Dessert](https://stocksnap.io/photo/cake-dessert-NYBRCP91R9) | Adrianna Calvo (CC0&nbsp;1.0) |
-| IMG_040.jpg | [Salad Lettuce](https://stocksnap.io/photo/salad-lettuce-Z0133GNPXT) | Jeffrey Betts (CC0&nbsp;1.0) |
-| IMG_041.jpg | [Pizza Food](https://stocksnap.io/photo/pizza-food-R926LU1YEA) | Pawel Kadysz (CC0&nbsp;1.0) |
+| IMG_015.jpg | [Food Recipe](https://stocksnap.io/photo/food-recipe-G8QICMKLUV) | Dana&nbsp;Tentis&nbsp;(CC0&nbsp;1.0) |
+| IMG_024.jpg | [Steak Asparagus](https://stocksnap.io/photo/steak-asparagus-JMJZKYXUWD) | Snapwire&nbsp;(CC0&nbsp;1.0) |
+| IMG_033.jpg | [Cake Dessert](https://stocksnap.io/photo/cake-dessert-NYBRCP91R9) | Adrianna&nbsp;Calvo&nbsp;(CC0&nbsp;1.0) |
+| IMG_040.jpg | [Salad Lettuce](https://stocksnap.io/photo/salad-lettuce-Z0133GNPXT) | Jeffrey&nbsp;Betts&nbsp;(CC0&nbsp;1.0) |
+| IMG_041.jpg | [Pizza Food](https://stocksnap.io/photo/pizza-food-R926LU1YEA) | Pawel&nbsp;Kadysz&nbsp;(CC0&nbsp;1.0) |
 
 ### 풍경 (`landscape/`)
 
 | 파일 | 사진 | 작가와 라이선스 |
 |---|---|---|
-| IMG_014.jpg | [Beach Sea](https://stocksnap.io/photo/beach-sea-SXKEQEZFOJ) | Sergei Gussev (CC0&nbsp;1.0) |
-| IMG_028.jpg | [Lake Landscape](https://stocksnap.io/photo/lake-landscape-XDKGOZGXVY) | Tricia Gray (CC0&nbsp;1.0) |
-| IMG_032.jpg | [Mountain Landscape](https://stocksnap.io/photo/mountain-landscape-978C9IB8S8) | Robert Lukeman (CC0&nbsp;1.0) |
-| IMG_038.jpg | [Mountain Landscape](https://stocksnap.io/photo/mountain-landscape-9EMKZ5SQ2K) | Johannes Plenio (CC0&nbsp;1.0) |
-| IMG_044.jpg | [Green Grass](https://stocksnap.io/photo/green-grass-T1VA15FJXL) | Lili Popper (CC0&nbsp;1.0) |
+| IMG_014.jpg | [Beach Sea](https://stocksnap.io/photo/beach-sea-SXKEQEZFOJ) | Sergei&nbsp;Gussev&nbsp;(CC0&nbsp;1.0) |
+| IMG_028.jpg | [Lake Landscape](https://stocksnap.io/photo/lake-landscape-XDKGOZGXVY) | Tricia&nbsp;Gray&nbsp;(CC0&nbsp;1.0) |
+| IMG_032.jpg | [Mountain Landscape](https://stocksnap.io/photo/mountain-landscape-978C9IB8S8) | Robert&nbsp;Lukeman&nbsp;(CC0&nbsp;1.0) |
+| IMG_038.jpg | [Mountain Landscape](https://stocksnap.io/photo/mountain-landscape-9EMKZ5SQ2K) | Johannes&nbsp;Plenio&nbsp;(CC0&nbsp;1.0) |
+| IMG_044.jpg | [Green Grass](https://stocksnap.io/photo/green-grass-T1VA15FJXL) | Lili&nbsp;Popper&nbsp;(CC0&nbsp;1.0) |
 
 ### 인물 (`person/`)
 
 | 파일 | 사진 | 작가와 라이선스 |
 |---|---|---|
-| IMG_003.jpg | [Woman Portrait](https://stocksnap.io/photo/woman-portrait-JDUWJJCPRQ) | Semina Psichogiopoulou (CC0&nbsp;1.0) |
-| IMG_005.jpg | [Young woman portrait](https://www.flickr.com/photos/186236561@N02/49618048296) | sandro349 (CC0&nbsp;1.0) |
-| IMG_007.jpg | [Woman portrait](https://www.flickr.com/photos/186236561@N02/51576732937) | sandro349 (CC0&nbsp;1.0) |
-| IMG_018.jpg | [Man Portrait](https://stocksnap.io/photo/man-portrait-ZTNVVRFBWS) | Matt Moloney (CC0&nbsp;1.0) |
-| IMG_034.jpg | [Thinner Man Portrait - Nick](https://www.flickr.com/photos/28826830@N00/54781687665) | exit78 (CC0&nbsp;1.0) |
+| IMG_003.jpg | [Woman Portrait](https://stocksnap.io/photo/woman-portrait-JDUWJJCPRQ) | Semina Psichogiopoulou&nbsp;(CC0&nbsp;1.0) |
+| IMG_005.jpg | [Young woman portrait](https://www.flickr.com/photos/186236561@N02/49618048296) | sandro349&nbsp;(CC0&nbsp;1.0) |
+| IMG_007.jpg | [Woman portrait](https://www.flickr.com/photos/186236561@N02/51576732937) | sandro349&nbsp;(CC0&nbsp;1.0) |
+| IMG_018.jpg | [Man Portrait](https://stocksnap.io/photo/man-portrait-ZTNVVRFBWS) | Matt&nbsp;Moloney&nbsp;(CC0&nbsp;1.0) |
+| IMG_034.jpg | [Thinner Man Portrait - Nick](https://www.flickr.com/photos/28826830@N00/54781687665) | exit78&nbsp;(CC0&nbsp;1.0) |
 
 ### 동물 (`animal/`)
 
 | 파일 | 사진 | 작가와 라이선스 |
 |---|---|---|
-| IMG_004.jpg | [Resting Dog, Albion Street, Rotherhithe, London](https://www.flickr.com/photos/126409951@N04/32388930117) | barry.marsh1944 (PDM) |
-| IMG_008.jpg | [Deer Wildlife](https://stocksnap.io/photo/deer-wildlife-YRX10M4OO9) | Jordan Whitt (CC0&nbsp;1.0) |
-| IMG_017.jpg | [Deer Wildlife](https://stocksnap.io/photo/deer-wildlife-8HMO00D1ZE) | Robert Katzki (CC0&nbsp;1.0) |
-| IMG_023.jpg | [SAMO Horse](https://www.flickr.com/photos/38729417@N06/51985000741) | Santa Monica Mountains National Recreation Area (PDM) |
-| IMG_026.jpg | [one of our regular American Oysercatcher breeding birds, roosting on South Point](https://www.flickr.com/photos/106602675@N05/52045024851) | CapeHatterasNPS (PDM) |
+| IMG_004.jpg | [Resting Dog, Albion Street, Rotherhithe, London](https://www.flickr.com/photos/126409951@N04/32388930117) | barry.marsh1944&nbsp;(PDM) |
+| IMG_008.jpg | [Deer Wildlife](https://stocksnap.io/photo/deer-wildlife-YRX10M4OO9) | Jordan&nbsp;Whitt&nbsp;(CC0&nbsp;1.0) |
+| IMG_017.jpg | [Deer Wildlife](https://stocksnap.io/photo/deer-wildlife-8HMO00D1ZE) | Robert&nbsp;Katzki&nbsp;(CC0&nbsp;1.0) |
+| IMG_023.jpg | [SAMO Horse](https://www.flickr.com/photos/38729417@N06/51985000741) | Santa Monica Mountains National Recreation Area&nbsp;(PDM) |
+| IMG_026.jpg | [one of our regular American Oysercatcher breeding birds, roosting on South Point](https://www.flickr.com/photos/106602675@N05/52045024851) | CapeHatterasNPS&nbsp;(PDM) |
 
 ### 문서 (`document/`)
 
 | 파일 | 사진 | 작가와 라이선스 |
 |---|---|---|
-| IMG_001.jpg | [John P. Devney Receipt](https://www.flickr.com/photos/115892967@N03/51363038002) | Ashtabula Archive (PDM) |
-| IMG_009.jpg | [Old Letter](https://stocksnap.io/photo/old-letter-GRBHA41KW7) | Vintage RS (CC0&nbsp;1.0) |
-| IMG_020.jpg | [Receipts John Williams, White Hill](https://www.rawpixel.com/image/9201145/image-vintage-public-domain-white) | - (CC0&nbsp;1.0) |
-| IMG_037.jpg | [Dictionary Page](https://stocksnap.io/photo/dictionary-page-SWGUFUNFCX) | Words as Pictures (CC0&nbsp;1.0) |
-| IMG_045.jpg | [Free antique handwritten letter image](https://www.rawpixel.com/image/5904133/photo-image-public-domain-letter-free) | - (CC0&nbsp;1.0) |
+| IMG_001.jpg | [John P. Devney Receipt](https://www.flickr.com/photos/115892967@N03/51363038002) | Ashtabula&nbsp;Archive&nbsp;(PDM) |
+| IMG_009.jpg | [Old Letter](https://stocksnap.io/photo/old-letter-GRBHA41KW7) | Vintage&nbsp;RS&nbsp;(CC0&nbsp;1.0) |
+| IMG_020.jpg | [Receipts John Williams, White Hill](https://www.rawpixel.com/image/9201145/image-vintage-public-domain-white) | -&nbsp;(CC0&nbsp;1.0) |
+| IMG_037.jpg | [Dictionary Page](https://stocksnap.io/photo/dictionary-page-SWGUFUNFCX) | Words&nbsp;as&nbsp;Pictures&nbsp;(CC0&nbsp;1.0) |
+| IMG_045.jpg | [Free antique handwritten letter image](https://www.rawpixel.com/image/5904133/photo-image-public-domain-letter-free) | -&nbsp;(CC0&nbsp;1.0) |
 
 ### 기타 (`etc/`)
 
 | 파일 | 사진 | 작가와 라이선스 |
 |---|---|---|
-| IMG_013.jpg | [Radon AGAT Tantal Novoexport RAF-2203/2909 Soviet Union Moscow Olympics Game Bicycle transport van](https://www.flickr.com/photos/41518892@N03/51619483609) | orangechallenger (PDM) |
-| IMG_021.jpg | [Apartment Bed](https://stocksnap.io/photo/apartment-bed-EGXWIV409M) | Medhat Ayad (CC0&nbsp;1.0) |
-| IMG_025.jpg | [House Interior](https://stocksnap.io/photo/house-interior-APBDJIC32G) | NeONBRAND (CC0&nbsp;1.0) |
-| IMG_027.jpg | [Chair and Table](https://www.flickr.com/photos/40632439@N00/51863417237) | Thad Zajdowicz (CC0&nbsp;1.0) |
-| IMG_043.jpg | [A pair of bicycle (cyclist) traffic signals in Berlin Mitte](https://www.flickr.com/photos/15802578@N00/51709182844) | wwward0 (CC0&nbsp;1.0) |
+| IMG_013.jpg | [Radon AGAT Tantal Novoexport RAF-2203/2909 Soviet Union Moscow Olympics Game Bicycle transport van](https://www.flickr.com/photos/41518892@N03/51619483609) | orangechallenger&nbsp;(PDM) |
+| IMG_021.jpg | [Apartment Bed](https://stocksnap.io/photo/apartment-bed-EGXWIV409M) | Medhat&nbsp;Ayad&nbsp;(CC0&nbsp;1.0) |
+| IMG_025.jpg | [House Interior](https://stocksnap.io/photo/house-interior-APBDJIC32G) | NeONBRAND&nbsp;(CC0&nbsp;1.0) |
+| IMG_027.jpg | [Chair and Table](https://www.flickr.com/photos/40632439@N00/51863417237) | Thad&nbsp;Zajdowicz&nbsp;(CC0&nbsp;1.0) |
+| IMG_043.jpg | [A pair of bicycle (cyclist) traffic signals in Berlin Mitte](https://www.flickr.com/photos/15802578@N00/51709182844) | wwward0&nbsp;(CC0&nbsp;1.0) |
 
 ### 흐린 사진 (`blurry/`)
 
 | 파일 | 만든 방법 | 사진 | 작가와 라이선스 |
 |---|---|---|---|
-| IMG_002.jpg | 흔들림 효과 | [Flowers Garden](https://stocksnap.io/photo/flowers-garden-WE6XFLLXAA) | Gaetano Cessati (CC0&nbsp;1.0) |
-| IMG_030.jpg | 흔들림 효과 | [Flowers Garden](https://stocksnap.io/photo/flowers-garden-E4DIVBGUHS) | Brooke Cagle (CC0&nbsp;1.0) |
-| IMG_031.jpg | 초점 흐림 효과 | [Fruits Market](https://stocksnap.io/photo/fruits-market-66TNA0T1AA) | Jakub Kapusnak (CC0&nbsp;1.0) |
-| IMG_035.jpg | 흔들림 효과 | [Flower Garden](https://stocksnap.io/photo/flower-garden-BU3MUUEWMU) | Steinar Hovland (CC0&nbsp;1.0) |
-| IMG_039.jpg | 초점 흐림 효과 | [Boats Harbor](https://stocksnap.io/photo/boats-harbor-QIKLSBZCQH) | Bob Richards (CC0&nbsp;1.0) |
+| IMG_002.jpg | 흔들림 효과 | [Flowers Garden](https://stocksnap.io/photo/flowers-garden-WE6XFLLXAA) | Gaetano&nbsp;Cessati&nbsp;(CC0&nbsp;1.0) |
+| IMG_030.jpg | 흔들림 효과 | [Flowers Garden](https://stocksnap.io/photo/flowers-garden-E4DIVBGUHS) | Brooke&nbsp;Cagle&nbsp;(CC0&nbsp;1.0) |
+| IMG_031.jpg | 초점 흐림 효과 | [Fruits Market](https://stocksnap.io/photo/fruits-market-66TNA0T1AA) | Jakub&nbsp;Kapusnak&nbsp;(CC0&nbsp;1.0) |
+| IMG_035.jpg | 흔들림 효과 | [Flower Garden](https://stocksnap.io/photo/flower-garden-BU3MUUEWMU) | Steinar&nbsp;Hovland&nbsp;(CC0&nbsp;1.0) |
+| IMG_039.jpg | 초점 흐림 효과 | [Boats Harbor](https://stocksnap.io/photo/boats-harbor-QIKLSBZCQH) | Bob&nbsp;Richards&nbsp;(CC0&nbsp;1.0) |
 
 ### 어두운 사진 (`dark/`)
 
 | 파일 | 만든 방법 | 사진 | 작가와 라이선스 |
 |---|---|---|---|
-| IMG_011.jpg | 밝기 낮춤 | [Boats Harbor](https://stocksnap.io/photo/boats-harbor-IZPHMYLZU8) | JJ Skys the Limit (CC0&nbsp;1.0) |
-| IMG_012.jpg | 밝기 낮춤 | [Trees (Parking Lot)](https://www.flickr.com/photos/184594136@N08/54467381975) | Alabama Extension (CC0&nbsp;1.0) |
-| IMG_019.jpg | 밝기 낮춤 | [Fruit Market](https://stocksnap.io/photo/fruit-market-E4J3BP6ZNJ) | Daria Shevtsova (CC0&nbsp;1.0) |
-| IMG_022.jpg | 밝기 낮춤 | [Flowers Garden](https://stocksnap.io/photo/flowers-garden-LB6S9HXDJ2) | Ales Krivec (CC0&nbsp;1.0) |
-| IMG_029.jpg | 밝기 낮춤 | [Ice covered trees, parking lots](https://www.rawpixel.com/image/8728474/photo-image-light-public-domain-nature) | U.S. Forest Service (source) (CC0&nbsp;1.0) |
+| IMG_011.jpg | 밝기 낮춤 | [Boats Harbor](https://stocksnap.io/photo/boats-harbor-IZPHMYLZU8) | JJ&nbsp;Skys&nbsp;the&nbsp;Limit&nbsp;(CC0&nbsp;1.0) |
+| IMG_012.jpg | 밝기 낮춤 | [Trees (Parking Lot)](https://www.flickr.com/photos/184594136@N08/54467381975) | Alabama&nbsp;Extension&nbsp;(CC0&nbsp;1.0) |
+| IMG_019.jpg | 밝기 낮춤 | [Fruit Market](https://stocksnap.io/photo/fruit-market-E4J3BP6ZNJ) | Daria&nbsp;Shevtsova&nbsp;(CC0&nbsp;1.0) |
+| IMG_022.jpg | 밝기 낮춤 | [Flowers Garden](https://stocksnap.io/photo/flowers-garden-LB6S9HXDJ2) | Ales&nbsp;Krivec&nbsp;(CC0&nbsp;1.0) |
+| IMG_029.jpg | 밝기 낮춤 | [Ice covered trees, parking lots](https://www.rawpixel.com/image/8728474/photo-image-light-public-domain-nature) | U.S. Forest Service (source)&nbsp;(CC0&nbsp;1.0) |
 
 ### 중복 사진 (`duplicate/`)
 
