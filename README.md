@@ -1,8 +1,76 @@
 # Photo-organizer
 
-사진 폴더를 넣으면 흐린 사진, 어두운 사진, 중복 사진을 골라내고 나머지를 AI(CLIP)로 카테고리별로 분류해 주는 프로그램입니다.
+사진 폴더 자동 정리기입니다. 사진이 잔뜩 든 폴더를 넣으면 흐린 사진, 너무 어두운 사진, 거의 똑같은 중복 사진을 먼저 골라내고, 나머지 사진은 AI(CLIP)가 음식, 풍경, 인물, 동물, 문서로 분류해서 카테고리별 폴더에 복사해 줍니다.
 
-> 작성 중입니다.
+휴대폰이나 카메라로 찍은 사진은 금방 수백 장, 수천 장이 쌓입니다. 그 안에는 초점이 나간 사진, 너무 어둡게 나온 사진, 연속 촬영으로 생긴 비슷한 사진이 많이 섞여 있고, 이걸 사람이 한 장씩 넘겨 보면서 지우고 폴더를 나누려면 시간이 오래 걸립니다. 이 프로그램은 지울 후보를 따로 모아 주고 남은 사진을 종류별로 나눠 주기 때문에, 사람은 결과 폴더만 훑어보고 정리를 끝낼 수 있습니다.
+
+원본 사진은 옮기거나 지우지 않고 복사만 합니다. 결과가 마음에 들지 않으면 결과 폴더만 지우면 됩니다.
+
+## 시연
+
+`samples/`의 사진 45장을 `photos` 폴더 하나에 섞어 넣고 실제로 실행한 화면입니다.
+
+**1. 정리 전:** 여러 종류의 사진과 흐린 사진, 어두운 사진, 중복 사진이 한 폴더에 섞여 있습니다.
+
+![정리 전 사진 폴더](docs/before.png)
+
+**2. 실행:** `python main.py photos --output organized`를 실행하면 품질 검사, 중복 검출, AI 분류를 차례로 하고 결과를 요약해 보여 줍니다.
+
+![실행 화면](docs/run.png)
+
+**3. 정리 후:** 결과 폴더에 카테고리별 폴더와 `_blurry`, `_dark`, `_duplicates` 폴더, 사진별 결과를 적은 `report.csv`가 생깁니다.
+
+![정리 후 결과 폴더](docs/after.png)
+
+`_duplicates` 폴더에는 다른 사진과 거의 똑같아서 걸러진 사진 4장이 들어갑니다.
+
+![중복 사진 폴더](docs/after_duplicates.png)
+
+## 동작 방식
+
+사진 한 장마다 아래 순서로 검사하고, 처음 걸리는 곳의 폴더로 복사합니다.
+
+| 순서 | 검사 | 방법 | 기준 | 담당 파일 |
+|---|---|---|---|---|
+| 1 | 어두운 사진 | 그레이스케일 평균 밝기 | 50 미만이면 `_dark` | `quality.py` |
+| 2 | 흐린 사진 | 라플라시안 분산(선명도 점수) | 20 미만이면 `_blurry` | `quality.py` |
+| 3 | 중복 사진 | dHash(9x8로 줄여 옆 픽셀끼리 밝기 비교)의 해밍 거리 | 19 이하면 같은 묶음, 묶음의 첫 사진만 남기고 나머지는 `_duplicates` | `duplicate.py` |
+| 4 | AI 분류 | CLIP(`openai/clip-vit-base-patch32`) zero-shot 분류, 문장 `a photo of {}.` | 가장 높은 점수의 라벨, 0.4 미만이면 `etc` | `classify.py` |
+
+- 어두운 사진은 선명도 점수도 낮게 나오기 때문에 어두움을 먼저 검사합니다. 흐림을 먼저 검사하면 어두운 사진 한 장(`dark/IMG_022`, 선명도 8.8)이 `_blurry`로 잘못 갑니다.
+- 기준값은 `samples/` 사진 45장의 점수를 직접 재서 정했습니다. 흐린 사진의 선명도는 최대 9.6, 정상 사진은 최소 35.7이고, 어두운 사진의 밝기는 최대 39.6, 나머지는 최소 56.6입니다.
+- 중복 거리 기준은 19에서 샘플의 중복 4쌍이 잡히고, 20부터는 서로 다른 사진이 묶이기 시작해서 19로 정했습니다.
+- 한글이 들어간 경로도 읽을 수 있도록 이미지는 `utils.py`의 `read_image()`로 읽습니다. (`cv2.imread()`는 Windows에서 한글 경로를 못 읽습니다.)
+
+## 사용한 패키지와 버전
+
+Python 3.12에서 테스트했습니다.
+
+| 패키지 | 버전 | 용도 |
+|---|---|---|
+| numpy | 2.5.5 | 이미지 배열 처리 |
+| opencv-python | 5.1.0.95 | 이미지 읽기, 흐림과 밝기 검사, 중복 검출 |
+| pillow | 13.0.0 | AI 분류용 이미지 입력 |
+| torch | 2.15.0 | AI 모델 실행 |
+| transformers | 5.26.0 | CLIP 모델로 사진 분류 |
+
+## 설치 방법
+
+1. Python 3.12를 설치합니다. (설치할 때 "Add Python to PATH" 체크)
+2. 저장소를 내려받습니다.
+
+   ```
+   git clone https://github.com/sealworldking/Photo-organizer.git
+   cd Photo-organizer
+   ```
+
+3. 필요한 패키지를 설치합니다.
+
+   ```
+   pip install -r requirements.txt
+   ```
+
+4. 처음 실행할 때 AI 모델(openai/clip-vit-base-patch32)이 자동으로 다운로드됩니다. 직접 받아 보니 약 1.2GB였습니다. 인터넷 연결이 필요합니다.
 
 ## 샘플 사진
 
@@ -102,30 +170,3 @@
 | IMG_016.jpg | document/IMG_001.jpg | 가장자리 3% 잘라냄 | [John P. Devney Receipt](https://www.flickr.com/photos/115892967@N03/51363038002) | Ashtabula Archive | PDM |
 | IMG_036.jpg | food/IMG_015.jpg | 살짝 회전, 이동 (연속 촬영처럼) | [Food Recipe](https://stocksnap.io/photo/food-recipe-G8QICMKLUV) | Dana Tentis | CC0 1.0 |
 | IMG_042.jpg | animal/IMG_004.jpg | 살짝 회전, 이동 (연속 촬영처럼) | [Resting Dog, Albion Street, Rotherhithe, London](https://www.flickr.com/photos/126409951@N04/32388930117) | barry.marsh1944 | PDM |
-
-
-## 사용한 패키지와 버전
-
-Python 3.12에서 테스트했습니다.
-
-| 패키지 | 버전 | 용도 |
-|---|---|---|
-| numpy | 2.5.5 | 이미지 배열 처리 |
-| opencv-python | 5.1.0.95 | 이미지 읽기, 흐림·밝기 검사, 중복 검출 |
-| pillow | 13.0.0 | AI 분류용 이미지 입력 |
-| torch | 2.15.0 | AI 모델 실행 |
-| transformers | 5.26.0 | CLIP 모델로 사진 분류 |
-
-## 설치 방법
-
-1. Python 3.12를 설치합니다. (설치할 때 "Add Python to PATH" 체크)
-2. 저장소를 내려받습니다.
-```
-   git clone https://github.com/sealworldking/Photo-organizer.git
-   cd Photo-organizer
-```
-3. 필요한 패키지를 설치합니다.
-```
-   pip install -r requirements.txt
-```
-4. 처음 실행할 때 AI 모델(openai/clip-vit-base-patch32)이 자동으로 다운로드됩니다. 인터넷 연결이 필요합니다.
