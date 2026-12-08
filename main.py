@@ -168,6 +168,11 @@ def main():
         print(f"오류: 입력 폴더를 찾을 수 없습니다: {input_dir}")
         sys.exit(1)
 
+    if not args.dry_run and (output_dir / "report.csv").exists():
+        print(f"오류: 결과 폴더에 이미 정리한 결과가 있습니다: {output_dir}")
+        print("다른 폴더를 --output으로 지정하거나, 기존 결과 폴더를 지운 뒤 다시 실행하세요.")
+        sys.exit(1)
+
     paths = collect_images(input_dir, output_dir)
     if not paths:
         print("처리할 이미지(.jpg .jpeg .png .webp)가 없습니다.")
