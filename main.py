@@ -41,8 +41,8 @@ def parse_args():
                         help="결과를 저장할 폴더 (기본값: ./organized)")
     parser.add_argument("--dry-run", action="store_true",
                         help="파일을 복사하지 않고 결과만 출력")
-    parser.add_argument("--max-distance", type=int, default=5,
-                        help="해시 차이가 이 값 이하이면 중복 사진 (기본값: 5)")
+    parser.add_argument("--max-distance", type=int, default=19,
+                        help="해시 차이가 이 값 이하이면 중복 사진 (기본값: 19)")
     return parser.parse_args()
 
 
