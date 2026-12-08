@@ -136,6 +136,43 @@ organized/
 - **중복 묶음에서 남는 사진:** 묶음에서 파일 이름 순서로 첫 번째 사진이 남습니다. 그래서 원본 대신 크기를 줄인 사진이 남을 수도 있습니다.
 - **기준값:** 흐림 20, 어두움 50, 중복 19는 샘플 45장에 맞춘 값이라, 다른 카메라나 사진에서는 조절이 필요할 수 있습니다.
 
+## 폴더 구조
+
+```
+Photo-organizer/
+├── main.py            실행 파일. 사진 목록을 만들고 품질 검사, 중복 검출, AI 분류를 차례로 한 뒤 폴더별로 복사
+├── quality.py         흐린 사진, 어두운 사진 판별
+├── duplicate.py       dHash로 비슷한 사진끼리 묶기
+├── classify.py        CLIP으로 사진 카테고리 판별
+├── utils.py           한글 경로도 읽을 수 있는 이미지 읽기 함수
+├── requirements.txt   필요한 패키지와 버전
+├── samples/           테스트용 샘플 사진 45장 (폴더 이름이 정답)
+└── docs/              README에 넣은 시연 이미지
+```
+
+## 팀원별 담당
+
+| 이름 | GitHub | 담당 |
+|---|---|---|
+| 한유진 (조장) | [sealworldking](https://github.com/sealworldking) | 저장소 관리, 샘플 사진 수집과 정리, `utils.py`, PR 검토와 merge, 시연 이미지, README 정리 |
+| 신지은 | [sje071203](https://github.com/sje071203) | `classify.py` (CLIP 분류, `a photo of` 문장 템플릿 적용) |
+| 김민호 | [kmho062107](https://github.com/kmho062107) | `quality.py` (흐림, 밝기 검사와 기준값 측정), `requirements.txt`, README 패키지와 설치 방법 |
+| 박서진 | [seojin0831](https://github.com/seojin0831) | `duplicate.py` (dHash 중복 검출, 중복 거리 기준 실험) |
+| 이예원 | [ywoni](https://github.com/ywoni) | `main.py` (전체 흐름 통합, 결과 폴더 복사, `report.csv`) |
+
+## 참고 자료
+
+- CLIP 모델 페이지 (Hugging Face): https://huggingface.co/openai/clip-vit-base-patch32
+- CLIP 논문, Learning Transferable Visual Models From Natural Language Supervision: https://arxiv.org/abs/2103.00020
+- Transformers pipeline 문서: https://huggingface.co/docs/transformers/main_classes/pipelines
+- Zero-shot image classification 설명 (Hugging Face): https://huggingface.co/tasks/zero-shot-image-classification
+- 라플라시안 필터란?: https://potato-ai.xyz/laplacian-image-second-derivative-ai-glossary/
+- OpenCV 이미지 밝기 분포: https://velog.io/@mark0520/OpenCV-5
+- OpenCV Image Gradients 튜토리얼 (Laplacian): https://docs.opencv.org/4.x/d5/d0f/tutorial_py_gradients.html
+- dHash 원리, Kind of Like That: https://www.hackerfactor.com/blog/index.php?/archives/529-Kind-of-Like-That.html
+- Image hashing with OpenCV and Python: https://pyimagesearch.com/2017/11/27/image-hashing-opencv-python/
+- 샘플 사진 출처 Openverse: https://openverse.org
+
 ## 샘플 사진
 
 `samples/` 폴더에 테스트용 사진 45장이 있습니다. 폴더 이름이 정답 분류이고, 폴더마다 5장씩입니다.
