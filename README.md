@@ -30,13 +30,17 @@
 
 사진 한 장마다 아래 순서로 검사하고, 처음 걸리는 곳의 폴더로 복사합니다.
 
-| 순서 | 검사 | 방법 | 기준 | 담당 파일 |
-|---|---|---|---|---|
-| 1 | 어두운 사진 | 그레이스케일 평균 밝기 | 50 미만이면 `_dark` | `quality.py` |
-| 2 | 흐린 사진 | 라플라시안 분산(선명도 점수) | 20 미만이면 `_blurry` | `quality.py` |
-| 3 | 중복 사진 | dHash(9x8로 줄여 옆 픽셀끼리 밝기 비교)의 해밍 거리 | 19 이하면 같은 묶음, 묶음의 첫 사진만 남기고 나머지는 `_duplicates` | `duplicate.py` |
-| 4 | AI 분류 | CLIP(`openai/clip-vit-base-patch32`) zero-shot 분류, 문장 `a photo of {}.` | 가장 높은 점수의 라벨, 0.4 미만이면 `etc` | `classify.py` |
+| 순서 | 검사 | 기준 | 보내는 폴더 |
+|---|---|---|---|
+| 1 | 어두운 사진 | 평균 밝기 50 미만 | `_dark` |
+| 2 | 흐린 사진 | 선명도 점수 20 미만 | `_blurry` |
+| 3 | 중복 사진 | 해시 차이 19 이하 | `_duplicates` |
+| 4 | AI 분류 | 가장 높은 점수의 라벨 | 카테고리 폴더 |
 
+- **어두운 사진 (`quality.py`):** 사진을 흑백(그레이스케일)으로 바꾼 뒤 평균 밝기(0 ~ 255)를 잽니다.
+- **흐린 사진 (`quality.py`):** 흑백 사진에 라플라시안 필터를 씌운 값의 분산을 선명도 점수로 씁니다. 초점이 나간 사진일수록 경계선이 흐려서 점수가 낮습니다.
+- **중복 사진 (`duplicate.py`):** 사진을 9x8로 줄이고 옆 픽셀끼리 밝기를 비교해 64비트 해시(dHash)를 만든 뒤, 두 해시에서 다른 비트 수(해밍 거리)를 셉니다. 비슷한 사진끼리 묶어서 묶음의 첫 사진만 남기고 나머지는 `_duplicates`로 보냅니다.
+- **AI 분류 (`classify.py`):** CLIP 모델(`openai/clip-vit-base-patch32`)에 `a photo of food.` 같은 문장 5개를 주고 사진과 가장 잘 맞는 라벨을 고릅니다. 점수가 0.4 미만이면 `etc`로 보냅니다.
 - 어두운 사진은 선명도 점수도 낮게 나오기 때문에 어두움을 먼저 검사합니다. 흐림을 먼저 검사하면 어두운 사진 한 장(`dark/IMG_022`, 선명도 8.8)이 `_blurry`로 잘못 갑니다.
 - 기준값은 `samples/` 사진 45장의 점수를 직접 재서 정했습니다. 흐린 사진의 선명도는 최대 9.6, 정상 사진은 최소 35.7이고, 어두운 사진의 밝기는 최대 39.6, 나머지는 최소 56.6입니다.
 - 중복 거리 기준은 19에서 샘플의 중복 4쌍이 잡히고, 20부터는 서로 다른 사진이 묶이기 시작해서 19로 정했습니다.
@@ -88,10 +92,13 @@ python main.py samples --dry-run
 
 | 옵션 | 설명 | 기본값 |
 |---|---|---|
-| `input` | 정리할 사진 폴더. 하위 폴더 안의 사진까지 읽습니다. (`.jpg`, `.jpeg`, `.png`, `.webp`) | 꼭 넣어야 함 |
+| `input` | 정리할 사진 폴더 | 필수 |
 | `--output` | 결과를 저장할 폴더 | `./organized` |
-| `--dry-run` | 파일을 복사하지 않고 결과만 화면에 출력 | 꺼짐 |
-| `--max-distance` | 중복 사진으로 볼 해시 차이. 작을수록 더 똑같아야 중복으로 봅니다. | 19 |
+| `--dry-run` | 복사하지 않고 결과만 출력 | 꺼짐 |
+| `--max-distance` | 중복으로 볼 해시 차이 | `19` |
+
+- `input` 폴더는 하위 폴더 안의 사진까지 읽습니다. 읽는 파일은 `.jpg`, `.jpeg`, `.png`, `.webp`입니다.
+- `--max-distance`는 작을수록 더 똑같아야 중복으로 봅니다.
 
 실행이 끝나면 결과 폴더가 이렇게 만들어집니다.
 
@@ -119,14 +126,18 @@ organized/
 
 `samples/`의 45장으로 실행한 결과입니다. 폴더 이름이 정답입니다.
 
-| 구분 | 결과 |
-|---|---|
-| 흐린 사진 | 5장 중 5장을 `_blurry`로 골라냄 |
-| 어두운 사진 | 5장 중 5장을 `_dark`로 골라냄 |
-| 중복 사진 | 5쌍 중 4쌍을 찾아냄. 놓친 1장(문서 사진의 가장자리를 잘라낸 사진)은 `document`로 분류됨 |
-| 음식, 풍경, 인물, 동물, 문서 | 품질 검사와 중복 검출을 통과한 사진은 모두 맞게 분류됨 (점수 0.87 이상) |
-| 기타 | 5장 중 2장만 `etc`로 감. 집 내부 사진은 `food`(0.41), 의자와 탁자 사진과 자전거 신호등 사진은 `person`(0.68, 0.51)으로 잘못 분류됨 |
-| 전체 | 45장 중 42장이 맞는 폴더로 감 |
+| 구분 | 사진 수 | 맞는 폴더로 간 사진 |
+|---|---|---|
+| 흐린 사진 | 5장 | 5장 |
+| 어두운 사진 | 5장 | 5장 |
+| 중복 사진 | 5장 | 5장 |
+| 5개 카테고리 | 25장 | 25장 |
+| 기타 | 5장 | 2장 |
+| 전체 | 45장 | 42장 |
+
+- **중복 사진:** 5쌍 중 4쌍을 찾아서 한 장씩 `_duplicates`로 보냈습니다. 놓친 1쌍은 문서 사진의 가장자리를 잘라낸 사진인데, 중복으로는 못 잡았지만 `document`로는 맞게 분류됐습니다.
+- **5개 카테고리:** 음식, 풍경, 인물, 동물, 문서 사진은 모두 맞게 분류됐고 점수는 모두 0.87 이상이었습니다.
+- **기타:** 5장 중 2장만 `etc`로 갔습니다. 집 내부 사진은 `food`(0.41)로, 의자와 탁자 사진과 자전거 신호등 사진은 `person`(0.68, 0.51)으로 잘못 분류됐습니다.
 
 ## 한계
 
@@ -140,7 +151,7 @@ organized/
 
 ```
 Photo-organizer/
-├── main.py            실행 파일. 사진 목록을 만들고 품질 검사, 중복 검출, AI 분류를 차례로 한 뒤 폴더별로 복사
+├── main.py            실행 파일 (검사, 분류, 폴더별 복사)
 ├── quality.py         흐린 사진, 어두운 사진 판별
 ├── duplicate.py       dHash로 비슷한 사진끼리 묶기
 ├── classify.py        CLIP으로 사진 카테고리 판별
@@ -154,11 +165,17 @@ Photo-organizer/
 
 | 이름 | GitHub | 담당 |
 |---|---|---|
-| 한유진 (조장) | [sealworldking](https://github.com/sealworldking) | 저장소 관리, 샘플 사진 수집과 정리, `utils.py`, PR 검토와 merge, 시연 이미지, README 정리 |
-| 신지은 | [sje071203](https://github.com/sje071203) | `classify.py` (CLIP 분류, `a photo of` 문장 템플릿 적용) |
-| 김민호 | [kmho062107](https://github.com/kmho062107) | `quality.py` (흐림, 밝기 검사와 기준값 측정), `requirements.txt`, README 패키지와 설치 방법 |
-| 박서진 | [seojin0831](https://github.com/seojin0831) | `duplicate.py` (dHash 중복 검출, 중복 거리 기준 실험) |
-| 이예원 | [ywoni](https://github.com/ywoni) | `main.py` (전체 흐름 통합, 결과 폴더 복사, `report.csv`) |
+| 한유진 (조장) | [sealworldking](https://github.com/sealworldking) | 저장소 관리, 샘플 사진, `utils.py`, 시연, README |
+| 신지은 | [sje071203](https://github.com/sje071203) | `classify.py` |
+| 김민호 | [kmho062107](https://github.com/kmho062107) | `quality.py`, `requirements.txt` |
+| 박서진 | [seojin0831](https://github.com/seojin0831) | `duplicate.py` |
+| 이예원 | [ywoni](https://github.com/ywoni) | `main.py` |
+
+- **한유진:** 저장소를 만들고 관리했습니다. 테스트용 샘플 사진 45장을 모아 정리했고, 팀원 PR을 검토해 merge했습니다. 시연 이미지와 README 전체 정리도 맡았습니다.
+- **신지은:** CLIP으로 사진을 분류하는 함수를 만들고, 라벨에 `a photo of` 문장 템플릿을 적용했습니다.
+- **김민호:** 흐림과 밝기 검사 함수를 만들고 샘플 사진으로 기준값을 정했습니다. 패키지 버전과 README 설치 방법도 작성했습니다.
+- **박서진:** dHash로 중복 사진을 묶는 함수를 만들고, 중복 거리 기준을 바꿔 가며 실험해 19로 정했습니다.
+- **이예원:** 품질 검사, 중복 검출, AI 분류를 하나로 잇는 실행 파일과 결과 폴더 복사, `report.csv` 저장을 만들었습니다.
 
 ## 참고 자료
 
@@ -184,90 +201,92 @@ Photo-organizer/
 
 ### 음식 (`food/`)
 
-| 파일 | 사진 | 작가 | 라이선스 |
-|---|---|---|---|
-| IMG_015.jpg | [Food Recipe](https://stocksnap.io/photo/food-recipe-G8QICMKLUV) | Dana Tentis | CC0 1.0 |
-| IMG_024.jpg | [Steak Asparagus](https://stocksnap.io/photo/steak-asparagus-JMJZKYXUWD) | Snapwire | CC0 1.0 |
-| IMG_033.jpg | [Cake Dessert](https://stocksnap.io/photo/cake-dessert-NYBRCP91R9) | Adrianna Calvo | CC0 1.0 |
-| IMG_040.jpg | [Salad Lettuce](https://stocksnap.io/photo/salad-lettuce-Z0133GNPXT) | Jeffrey Betts | CC0 1.0 |
-| IMG_041.jpg | [Pizza Food](https://stocksnap.io/photo/pizza-food-R926LU1YEA) | Pawel Kadysz | CC0 1.0 |
+| 파일 | 사진 | 작가와 라이선스 |
+|---|---|---|
+| IMG_015.jpg | [Food Recipe](https://stocksnap.io/photo/food-recipe-G8QICMKLUV) | Dana&nbsp;Tentis&nbsp;(CC0&nbsp;1.0) |
+| IMG_024.jpg | [Steak Asparagus](https://stocksnap.io/photo/steak-asparagus-JMJZKYXUWD) | Snapwire&nbsp;(CC0&nbsp;1.0) |
+| IMG_033.jpg | [Cake Dessert](https://stocksnap.io/photo/cake-dessert-NYBRCP91R9) | Adrianna&nbsp;Calvo&nbsp;(CC0&nbsp;1.0) |
+| IMG_040.jpg | [Salad Lettuce](https://stocksnap.io/photo/salad-lettuce-Z0133GNPXT) | Jeffrey&nbsp;Betts&nbsp;(CC0&nbsp;1.0) |
+| IMG_041.jpg | [Pizza Food](https://stocksnap.io/photo/pizza-food-R926LU1YEA) | Pawel&nbsp;Kadysz&nbsp;(CC0&nbsp;1.0) |
 
 ### 풍경 (`landscape/`)
 
-| 파일 | 사진 | 작가 | 라이선스 |
-|---|---|---|---|
-| IMG_014.jpg | [Beach Sea](https://stocksnap.io/photo/beach-sea-SXKEQEZFOJ) | Sergei Gussev | CC0 1.0 |
-| IMG_028.jpg | [Lake Landscape](https://stocksnap.io/photo/lake-landscape-XDKGOZGXVY) | Tricia Gray | CC0 1.0 |
-| IMG_032.jpg | [Mountain Landscape](https://stocksnap.io/photo/mountain-landscape-978C9IB8S8) | Robert Lukeman | CC0 1.0 |
-| IMG_038.jpg | [Mountain Landscape](https://stocksnap.io/photo/mountain-landscape-9EMKZ5SQ2K) | Johannes Plenio | CC0 1.0 |
-| IMG_044.jpg | [Green Grass](https://stocksnap.io/photo/green-grass-T1VA15FJXL) | Lili Popper | CC0 1.0 |
+| 파일 | 사진 | 작가와 라이선스 |
+|---|---|---|
+| IMG_014.jpg | [Beach Sea](https://stocksnap.io/photo/beach-sea-SXKEQEZFOJ) | Sergei&nbsp;Gussev&nbsp;(CC0&nbsp;1.0) |
+| IMG_028.jpg | [Lake Landscape](https://stocksnap.io/photo/lake-landscape-XDKGOZGXVY) | Tricia&nbsp;Gray&nbsp;(CC0&nbsp;1.0) |
+| IMG_032.jpg | [Mountain Landscape](https://stocksnap.io/photo/mountain-landscape-978C9IB8S8) | Robert&nbsp;Lukeman&nbsp;(CC0&nbsp;1.0) |
+| IMG_038.jpg | [Mountain Landscape](https://stocksnap.io/photo/mountain-landscape-9EMKZ5SQ2K) | Johannes&nbsp;Plenio&nbsp;(CC0&nbsp;1.0) |
+| IMG_044.jpg | [Green Grass](https://stocksnap.io/photo/green-grass-T1VA15FJXL) | Lili&nbsp;Popper&nbsp;(CC0&nbsp;1.0) |
 
 ### 인물 (`person/`)
 
-| 파일 | 사진 | 작가 | 라이선스 |
-|---|---|---|---|
-| IMG_003.jpg | [Woman Portrait](https://stocksnap.io/photo/woman-portrait-JDUWJJCPRQ) | Semina Psichogiopoulou | CC0 1.0 |
-| IMG_005.jpg | [Young woman portrait](https://www.flickr.com/photos/186236561@N02/49618048296) | sandro349 | CC0 1.0 |
-| IMG_007.jpg | [Woman portrait](https://www.flickr.com/photos/186236561@N02/51576732937) | sandro349 | CC0 1.0 |
-| IMG_018.jpg | [Man Portrait](https://stocksnap.io/photo/man-portrait-ZTNVVRFBWS) | Matt Moloney | CC0 1.0 |
-| IMG_034.jpg | [Thinner Man Portrait - Nick](https://www.flickr.com/photos/28826830@N00/54781687665) | exit78 | CC0 1.0 |
+| 파일 | 사진 | 작가와 라이선스 |
+|---|---|---|
+| IMG_003.jpg | [Woman Portrait](https://stocksnap.io/photo/woman-portrait-JDUWJJCPRQ) | Semina Psichogiopoulou&nbsp;(CC0&nbsp;1.0) |
+| IMG_005.jpg | [Young woman portrait](https://www.flickr.com/photos/186236561@N02/49618048296) | sandro349&nbsp;(CC0&nbsp;1.0) |
+| IMG_007.jpg | [Woman portrait](https://www.flickr.com/photos/186236561@N02/51576732937) | sandro349&nbsp;(CC0&nbsp;1.0) |
+| IMG_018.jpg | [Man Portrait](https://stocksnap.io/photo/man-portrait-ZTNVVRFBWS) | Matt&nbsp;Moloney&nbsp;(CC0&nbsp;1.0) |
+| IMG_034.jpg | [Thinner Man Portrait - Nick](https://www.flickr.com/photos/28826830@N00/54781687665) | exit78&nbsp;(CC0&nbsp;1.0) |
 
 ### 동물 (`animal/`)
 
-| 파일 | 사진 | 작가 | 라이선스 |
-|---|---|---|---|
-| IMG_004.jpg | [Resting Dog, Albion Street, Rotherhithe, London](https://www.flickr.com/photos/126409951@N04/32388930117) | barry.marsh1944 | PDM |
-| IMG_008.jpg | [Deer Wildlife](https://stocksnap.io/photo/deer-wildlife-YRX10M4OO9) | Jordan Whitt | CC0 1.0 |
-| IMG_017.jpg | [Deer Wildlife](https://stocksnap.io/photo/deer-wildlife-8HMO00D1ZE) | Robert Katzki | CC0 1.0 |
-| IMG_023.jpg | [SAMO Horse](https://www.flickr.com/photos/38729417@N06/51985000741) | Santa Monica Mountains National Recreation Area | PDM |
-| IMG_026.jpg | [one of our regular American Oysercatcher breeding birds, roosting on South Point](https://www.flickr.com/photos/106602675@N05/52045024851) | CapeHatterasNPS | PDM |
+| 파일 | 사진 | 작가와 라이선스 |
+|---|---|---|
+| IMG_004.jpg | [Resting Dog, Albion Street, Rotherhithe, London](https://www.flickr.com/photos/126409951@N04/32388930117) | barry.marsh1944&nbsp;(PDM) |
+| IMG_008.jpg | [Deer Wildlife](https://stocksnap.io/photo/deer-wildlife-YRX10M4OO9) | Jordan&nbsp;Whitt&nbsp;(CC0&nbsp;1.0) |
+| IMG_017.jpg | [Deer Wildlife](https://stocksnap.io/photo/deer-wildlife-8HMO00D1ZE) | Robert&nbsp;Katzki&nbsp;(CC0&nbsp;1.0) |
+| IMG_023.jpg | [SAMO Horse](https://www.flickr.com/photos/38729417@N06/51985000741) | Santa Monica Mountains National Recreation Area&nbsp;(PDM) |
+| IMG_026.jpg | [one of our regular American Oysercatcher breeding birds, roosting on South Point](https://www.flickr.com/photos/106602675@N05/52045024851) | CapeHatterasNPS&nbsp;(PDM) |
 
 ### 문서 (`document/`)
 
-| 파일 | 사진 | 작가 | 라이선스 |
-|---|---|---|---|
-| IMG_001.jpg | [John P. Devney Receipt](https://www.flickr.com/photos/115892967@N03/51363038002) | Ashtabula Archive | PDM |
-| IMG_009.jpg | [Old Letter](https://stocksnap.io/photo/old-letter-GRBHA41KW7) | Vintage RS | CC0 1.0 |
-| IMG_020.jpg | [Receipts John Williams, White Hill](https://www.rawpixel.com/image/9201145/image-vintage-public-domain-white) | - | CC0 1.0 |
-| IMG_037.jpg | [Dictionary Page](https://stocksnap.io/photo/dictionary-page-SWGUFUNFCX) | Words as Pictures | CC0 1.0 |
-| IMG_045.jpg | [Free antique handwritten letter image](https://www.rawpixel.com/image/5904133/photo-image-public-domain-letter-free) | - | CC0 1.0 |
+| 파일 | 사진 | 작가와 라이선스 |
+|---|---|---|
+| IMG_001.jpg | [John P. Devney Receipt](https://www.flickr.com/photos/115892967@N03/51363038002) | Ashtabula&nbsp;Archive&nbsp;(PDM) |
+| IMG_009.jpg | [Old Letter](https://stocksnap.io/photo/old-letter-GRBHA41KW7) | Vintage&nbsp;RS&nbsp;(CC0&nbsp;1.0) |
+| IMG_020.jpg | [Receipts John Williams, White Hill](https://www.rawpixel.com/image/9201145/image-vintage-public-domain-white) | -&nbsp;(CC0&nbsp;1.0) |
+| IMG_037.jpg | [Dictionary Page](https://stocksnap.io/photo/dictionary-page-SWGUFUNFCX) | Words&nbsp;as&nbsp;Pictures&nbsp;(CC0&nbsp;1.0) |
+| IMG_045.jpg | [Free antique handwritten letter image](https://www.rawpixel.com/image/5904133/photo-image-public-domain-letter-free) | -&nbsp;(CC0&nbsp;1.0) |
 
 ### 기타 (`etc/`)
 
-| 파일 | 사진 | 작가 | 라이선스 |
-|---|---|---|---|
-| IMG_013.jpg | [Radon AGAT Tantal Novoexport RAF-2203/2909 Soviet Union Moscow Olympics Game Bicycle transport van](https://www.flickr.com/photos/41518892@N03/51619483609) | orangechallenger | PDM |
-| IMG_021.jpg | [Apartment Bed](https://stocksnap.io/photo/apartment-bed-EGXWIV409M) | Medhat Ayad | CC0 1.0 |
-| IMG_025.jpg | [House Interior](https://stocksnap.io/photo/house-interior-APBDJIC32G) | NeONBRAND | CC0 1.0 |
-| IMG_027.jpg | [Chair and Table](https://www.flickr.com/photos/40632439@N00/51863417237) | Thad Zajdowicz | CC0 1.0 |
-| IMG_043.jpg | [A pair of bicycle (cyclist) traffic signals in Berlin Mitte](https://www.flickr.com/photos/15802578@N00/51709182844) | wwward0 | CC0 1.0 |
+| 파일 | 사진 | 작가와 라이선스 |
+|---|---|---|
+| IMG_013.jpg | [Radon AGAT Tantal Novoexport RAF-2203/2909 Soviet Union Moscow Olympics Game Bicycle transport van](https://www.flickr.com/photos/41518892@N03/51619483609) | orangechallenger&nbsp;(PDM) |
+| IMG_021.jpg | [Apartment Bed](https://stocksnap.io/photo/apartment-bed-EGXWIV409M) | Medhat&nbsp;Ayad&nbsp;(CC0&nbsp;1.0) |
+| IMG_025.jpg | [House Interior](https://stocksnap.io/photo/house-interior-APBDJIC32G) | NeONBRAND&nbsp;(CC0&nbsp;1.0) |
+| IMG_027.jpg | [Chair and Table](https://www.flickr.com/photos/40632439@N00/51863417237) | Thad&nbsp;Zajdowicz&nbsp;(CC0&nbsp;1.0) |
+| IMG_043.jpg | [A pair of bicycle (cyclist) traffic signals in Berlin Mitte](https://www.flickr.com/photos/15802578@N00/51709182844) | wwward0&nbsp;(CC0&nbsp;1.0) |
 
 ### 흐린 사진 (`blurry/`)
 
-| 파일 | 만든 방법 | 사진 | 작가 | 라이선스 |
-|---|---|---|---|---|
-| IMG_002.jpg | 흔들림 효과 | [Flowers Garden](https://stocksnap.io/photo/flowers-garden-WE6XFLLXAA) | Gaetano Cessati | CC0 1.0 |
-| IMG_030.jpg | 흔들림 효과 | [Flowers Garden](https://stocksnap.io/photo/flowers-garden-E4DIVBGUHS) | Brooke Cagle | CC0 1.0 |
-| IMG_031.jpg | 초점 흐림 효과 | [Fruits Market](https://stocksnap.io/photo/fruits-market-66TNA0T1AA) | Jakub Kapusnak | CC0 1.0 |
-| IMG_035.jpg | 흔들림 효과 | [Flower Garden](https://stocksnap.io/photo/flower-garden-BU3MUUEWMU) | Steinar Hovland | CC0 1.0 |
-| IMG_039.jpg | 초점 흐림 효과 | [Boats Harbor](https://stocksnap.io/photo/boats-harbor-QIKLSBZCQH) | Bob Richards | CC0 1.0 |
+| 파일 | 만든 방법 | 사진 | 작가와 라이선스 |
+|---|---|---|---|
+| IMG_002.jpg | 흔들림 효과 | [Flowers Garden](https://stocksnap.io/photo/flowers-garden-WE6XFLLXAA) | Gaetano&nbsp;Cessati&nbsp;(CC0&nbsp;1.0) |
+| IMG_030.jpg | 흔들림 효과 | [Flowers Garden](https://stocksnap.io/photo/flowers-garden-E4DIVBGUHS) | Brooke&nbsp;Cagle&nbsp;(CC0&nbsp;1.0) |
+| IMG_031.jpg | 초점 흐림 효과 | [Fruits Market](https://stocksnap.io/photo/fruits-market-66TNA0T1AA) | Jakub&nbsp;Kapusnak&nbsp;(CC0&nbsp;1.0) |
+| IMG_035.jpg | 흔들림 효과 | [Flower Garden](https://stocksnap.io/photo/flower-garden-BU3MUUEWMU) | Steinar&nbsp;Hovland&nbsp;(CC0&nbsp;1.0) |
+| IMG_039.jpg | 초점 흐림 효과 | [Boats Harbor](https://stocksnap.io/photo/boats-harbor-QIKLSBZCQH) | Bob&nbsp;Richards&nbsp;(CC0&nbsp;1.0) |
 
 ### 어두운 사진 (`dark/`)
 
-| 파일 | 만든 방법 | 사진 | 작가 | 라이선스 |
-|---|---|---|---|---|
-| IMG_011.jpg | 밝기 낮춤 | [Boats Harbor](https://stocksnap.io/photo/boats-harbor-IZPHMYLZU8) | JJ Skys the Limit | CC0 1.0 |
-| IMG_012.jpg | 밝기 낮춤 | [Trees (Parking Lot)](https://www.flickr.com/photos/184594136@N08/54467381975) | Alabama Extension | CC0 1.0 |
-| IMG_019.jpg | 밝기 낮춤 | [Fruit Market](https://stocksnap.io/photo/fruit-market-E4J3BP6ZNJ) | Daria Shevtsova | CC0 1.0 |
-| IMG_022.jpg | 밝기 낮춤 | [Flowers Garden](https://stocksnap.io/photo/flowers-garden-LB6S9HXDJ2) | Ales Krivec | CC0 1.0 |
-| IMG_029.jpg | 밝기 낮춤 | [Ice covered trees, parking lots](https://www.rawpixel.com/image/8728474/photo-image-light-public-domain-nature) | U.S. Forest Service (source) | CC0 1.0 |
+| 파일 | 만든 방법 | 사진 | 작가와 라이선스 |
+|---|---|---|---|
+| IMG_011.jpg | 밝기 낮춤 | [Boats Harbor](https://stocksnap.io/photo/boats-harbor-IZPHMYLZU8) | JJ&nbsp;Skys&nbsp;the&nbsp;Limit&nbsp;(CC0&nbsp;1.0) |
+| IMG_012.jpg | 밝기 낮춤 | [Trees (Parking Lot)](https://www.flickr.com/photos/184594136@N08/54467381975) | Alabama&nbsp;Extension&nbsp;(CC0&nbsp;1.0) |
+| IMG_019.jpg | 밝기 낮춤 | [Fruit Market](https://stocksnap.io/photo/fruit-market-E4J3BP6ZNJ) | Daria&nbsp;Shevtsova&nbsp;(CC0&nbsp;1.0) |
+| IMG_022.jpg | 밝기 낮춤 | [Flowers Garden](https://stocksnap.io/photo/flowers-garden-LB6S9HXDJ2) | Ales&nbsp;Krivec&nbsp;(CC0&nbsp;1.0) |
+| IMG_029.jpg | 밝기 낮춤 | [Ice covered trees, parking lots](https://www.rawpixel.com/image/8728474/photo-image-light-public-domain-nature) | U.S. Forest Service (source)&nbsp;(CC0&nbsp;1.0) |
 
 ### 중복 사진 (`duplicate/`)
 
-| 파일 | 원본 | 만든 방법 | 사진 | 작가 | 라이선스 |
-|---|---|---|---|---|---|
-| IMG_006.jpg | person/IMG_034.jpg | 절반 크기로 축소 | [Thinner Man Portrait - Nick](https://www.flickr.com/photos/28826830@N00/54781687665) | exit78 | CC0 1.0 |
-| IMG_010.jpg | landscape/IMG_038.jpg | 절반 크기로 축소 | [Mountain Landscape](https://stocksnap.io/photo/mountain-landscape-9EMKZ5SQ2K) | Johannes Plenio | CC0 1.0 |
-| IMG_016.jpg | document/IMG_001.jpg | 가장자리 3% 잘라냄 | [John P. Devney Receipt](https://www.flickr.com/photos/115892967@N03/51363038002) | Ashtabula Archive | PDM |
-| IMG_036.jpg | food/IMG_015.jpg | 살짝 회전, 이동 (연속 촬영처럼) | [Food Recipe](https://stocksnap.io/photo/food-recipe-G8QICMKLUV) | Dana Tentis | CC0 1.0 |
-| IMG_042.jpg | animal/IMG_004.jpg | 살짝 회전, 이동 (연속 촬영처럼) | [Resting Dog, Albion Street, Rotherhithe, London](https://www.flickr.com/photos/126409951@N04/32388930117) | barry.marsh1944 | PDM |
+| 파일 | 원본 | 만든 방법 |
+|---|---|---|
+| IMG_006.jpg | person/IMG_034.jpg | 절반 크기로 축소 |
+| IMG_010.jpg | landscape/IMG_038.jpg | 절반 크기로 축소 |
+| IMG_016.jpg | document/IMG_001.jpg | 가장자리 3% 잘라냄 |
+| IMG_036.jpg | food/IMG_015.jpg | 살짝 회전, 이동 (연속 촬영처럼) |
+| IMG_042.jpg | animal/IMG_004.jpg | 살짝 회전, 이동 (연속 촬영처럼) |
+
+출처와 라이선스는 `원본` 칸의 사진과 같습니다.
